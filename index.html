@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16 Personality Types Test / 16型人格测试</title>
+<style>
+  :root{
+    --bg1:#1f2347;
+    --bg2:#3a2d6b;
+    --accent:#7c5cff;
+    --accent2:#ff7ab8;
+    --card:#ffffff;
+    --text:#272341;
+    --muted:#6b6785;
+    --border:#e6e3f5;
+    --good:#5fd0a6;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Helvetica,Arial,sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    min-height:100vh;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .app{
+    width:100%;
+    max-width:720px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:36px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+    animation:fadeIn .35s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  h1{margin:0 0 8px;font-size:28px;color:var(--text);}
+  h2{margin:0 0 16px;font-size:22px;}
+  p{line-height:1.6;color:var(--muted);}
+  .lang-toggle{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .lang-btn{
+    border:1px solid var(--border);
+    background:#f5f3ff;
+    color:var(--text);
+    padding:6px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+    transition:all .2s;
+  }
+  .lang-btn.active{
+    background:var(--accent);
+    color:#fff;
+    border-color:var(--accent);
+  }
+  .btn{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:13px 28px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,92,255,0.35);}
+  .btn:disabled{
+    background:#cfc9ea;
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
+  }
+  .btn.secondary{
+    background:#f0eefc;
+    color:var(--accent);
+  }
+  .btn-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top:28px;
+    gap:12px;
+  }
+  .progress-wrap{
+    margin-bottom:24px;
+  }
+  .progress-text{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .progress-bar-bg{
+    background:#ece9f8;
+    border-radius:10px;
+    height:10px;
+    overflow:hidden;
+  }
+  .progress-bar-fill{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    height:100%;
+    border-radius:10px;
+    transition:width .3s ease;
+  }
+  .question-text{
+    font-size:19px;
+    font-weight:600;
+    margin:10px 0 26px;
+    line-height:1.5;
+  }
+  .likert{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .likert-option{
+    border:2px solid var(--border);
+    border-radius:12px;
+    padding:13px 16px;
+    cursor:pointer;
+    font-size:15px;
+    transition:all .15s;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .likert-option:hover{
+    border-color:var(--accent);
+    background:#f7f5ff;
+  }
+  .likert-option.selected{
+    border-color:var(--accent);
+    background:var(--accent);
+    color:#fff;
+  }
+  .likert-num{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:#ece9f8;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-weight:700;
+    flex-shrink:0;
+    margin-right:12px;
+  }
+  .likert-option.selected .likert-num{
+    background:rgba(255,255,255,0.25);
+    color:#fff;
+  }
+  .likert-row{display:flex;align-items:center;}
+  .result-type{
+    font-size:46px;
+    font-weight:800;
+    letter-spacing:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:4px;
+  }
+  .result-nick{
+    font-size:18px;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:20px;
+  }
+  .section-title{
+    font-size:14px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--accent);
+    margin:22px 0 8px;
+  }
+  ul.tlist{
+    margin:0;
+    padding-left:20px;
+    color:var(--text);
+  }
+  ul.tlist li{margin-bottom:6px;line-height:1.5;}
+  .axis-row{
+    margin-bottom:16px;
+  }
+  .axis-labels{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:6px;
+  }
+  .axis-bar-bg{
+    height:14px;
+    background:#ece9f8;
+    border-radius:8px;
+    overflow:hidden;
+    display:flex;
+  }
+  .axis-bar-left{
+    background:linear-gradient(90deg,var(--accent),#9b86ff);
+    height:100%;
+  }
+  .axis-bar-right{
+    background:linear-gradient(90deg,#ffd1e6,var(--accent2));
+    height:100%;
+  }
+  .intro-points{
+    margin:18px 0 28px;
+    padding-left:0;
+    list-style:none;
+  }
+  .intro-points li{
+    margin-bottom:8px;
+    color:var(--muted);
+    padding-left:22px;
+    position:relative;
+  }
+  .intro-points li::before{
+    content:"✓";
+    position:absolute;
+    left:0;
+    color:var(--good);
+    font-weight:700;
+  }
+  @media (max-width:520px){
+    .card{padding:24px;}
+    .result-type{font-size:36px;}
+    h1{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="lang-toggle">
+    <button class="lang-btn" id="lang-en" onclick="setLang('en')">English</button>
+    <button class="lang-btn" id="lang-cn" onclick="setLang('cn')">中文</button>
+  </div>
+  <div class="card" id="card"></div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+
+var T = {
+  en: {
+    title: "16 Personality Types Test",
+    introDesc: "Discover your personality type based on the classic 16-type framework (similar to MBTI). Answer 32 short questions about how you think, feel, and behave in everyday situations. It takes about 5-7 minutes.",
+    point1: "32 questions across 4 personality axes",
+    point2: "5-point agreement scale",
+    point3: "Instant bilingual results with detailed breakdown",
+    start: "Start Test",
+    questionLabel: "Question",
+    of: "of",
+    prev: "Back",
+    next: "Next",
+    finish: "See Results",
+    scale: ["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"],
+    yourType: "Your Type",
+    strengths: "Strengths",
+    weaknesses: "Weaknesses",
+    traits: "Typical Traits",
+    axisBreakdown: "Axis Breakdown",
+    restart: "Restart Test",
+    extraversion: "Extraversion",
+    introversion: "Introversion",
+    sensing: "Sensing",
+    intuition: "Intuition",
+    thinking: "Thinking",
+    feeling: "Feeling",
+    judging: "Judging",
+    perceiving: "Perceiving"
+  },
+  cn: {
+    title: "16型人格测试",
+    introDesc: "基于经典的16型人格框架（类似MBTI），探索你的人格类型。回答32个关于日常思考、感受和行为方式的简短问题，大约需要5-7分钟。",
+    point1: "覆盖4个维度的32道题目",
+    point2: "5级同意程度量表",
+    point3: "即时双语结果与详细分析",
+    start: "开始测试",
+    questionLabel: "第",
+    of: "题，共",
+    prev: "上一题",
+    next: "下一题",
+    finish: "查看结果",
+    scale: ["非常不同意","不同意","中立","同意","非常同意"],
+    yourType: "你的类型",
+    strengths: "优势",
+    weaknesses: "劣势",
+    traits: "典型特征",
+    axisBreakdown: "维度分析",
+    restart: "重新测试",
+    extraversion: "外向",
+    introversion: "内向",
+    sensing: "感觉",
+    intuition: "直觉",
+    thinking: "思考",
+    feeling: "情感",
+    judging: "判断",
+    perceiving: "感知"
+  }
+};
+
+/* Questions: axis = 'EI' | 'SN' | 'TF' | 'JP'
+   dir = +1 means agreement favors the FIRST letter of the axis pair (E, S, T, J)
+   dir = -1 means agreement favors the SECOND letter (I, N, F, P) */
+var QUESTIONS = [
+  // EI - 8 questions
+  {axis:'EI', dir:1,  en:"At parties, I enjoy meeting new people and feel energized by socializing.", cn:"在派对上，我喜欢认识新朋友，并从社交中获得能量。"},
+  {axis:'EI', dir:-1, en:"I prefer spending weekends alone or with one close friend rather than in a big group.", cn:"我更喜欢独自或和一个亲密朋友度过周末，而不是和一大群人在一起。"},
+  {axis:'EI', dir:1,  en:"I often think out loud and discuss ideas with others before forming an opinion.", cn:"我经常把想法说出来，和别人讨论之后才形成自己的观点。"},
+  {axis:'EI', dir:-1, en:"After a long day, I need quiet time alone to recharge.", cn:"经过漫长的一天后，我需要独自安静的时间来恢复精力。"},
+  {axis:'EI', dir:1,  en:"I find it easy to start conversations with strangers.", cn:"我很容易和陌生人开始交谈。"},
+  {axis:'EI', dir:-1, en:"In group projects, I prefer working independently on my part rather than constantly discussing with the team.", cn:"在团队项目中，我更喜欢独立完成自己的部分，而不是不断地和团队讨论。"},
+  {axis:'EI', dir:1,  en:"I feel comfortable being the center of attention in social settings.", cn:"在社交场合中，我对成为关注的中心感到很自在。"},
+  {axis:'EI', dir:-1, en:"I prefer texting or writing over face-to-face conversations.", cn:"我更喜欢用文字交流，而不是面对面交谈。"},
+
+  // SN - 8 questions
+  {axis:'SN', dir:1,  en:"I trust concrete facts and past experience more than abstract theories.", cn:"我更信任具体的事实和过往经验，而不是抽象理论。"},
+  {axis:'SN', dir:-1, en:"I often imagine future possibilities and enjoy exploring 'what if' scenarios.", cn:"我经常想象未来的可能性，喜欢探索“如果……会怎样”的场景。"},
+  {axis:'SN', dir:1,  en:"When learning something new, I prefer step-by-step instructions over big-picture concepts.", cn:"学习新事物时，我更喜欢一步步的说明，而不是先了解大局概念。"},
+  {axis:'SN', dir:-1, en:"I enjoy spotting patterns and connections that aren't immediately obvious.", cn:"我喜欢发现那些不太明显的模式和联系。"},
+  {axis:'SN', dir:1,  en:"I pay close attention to details and practical realities.", cn:"我非常关注细节和实际情况。"},
+  {axis:'SN', dir:-1, en:"I get bored with routine tasks and prefer exploring new ideas.", cn:"我容易对常规任务感到厌烦，更喜欢探索新想法。"},
+  {axis:'SN', dir:1,  en:"I prefer relying on direct, hands-on experience rather than theoretical speculation.", cn:"我更喜欢依靠直接、亲身的实践经验，而不是理论推测。"},
+  {axis:'SN', dir:-1, en:"I often think about the deeper meaning or symbolism behind things.", cn:"我经常思考事物背后更深层的意义或象征。"},
+
+  // TF - 8 questions
+  {axis:'TF', dir:1,  en:"When making decisions, I prioritize logic and objective analysis over personal feelings.", cn:"做决定时，我更注重逻辑和客观分析，而不是个人感受。"},
+  {axis:'TF', dir:-1, en:"I consider how a decision will affect others' feelings before making it.", cn:"做决定之前，我会考虑这个决定对他人感受的影响。"},
+  {axis:'TF', dir:1,  en:"In conflicts, I focus on finding the most rational and fair solution, even if it's unpopular.", cn:"在冲突中，我专注于找到最理性、公平的解决方案，即使它不受欢迎。"},
+  {axis:'TF', dir:-1, en:"I find it natural to empathize with people, even when I disagree with them.", cn:"即使我不同意对方，我也能很自然地理解他人的感受。"},
+  {axis:'TF', dir:1,  en:"I value being honest and direct, even if it might hurt someone's feelings.", cn:"我重视诚实和直接，即使这可能会伤害到别人的感受。"},
+  {axis:'TF', dir:-1, en:"I tend to make decisions based on personal values and how they align with my heart.", cn:"我倾向于根据个人价值观和内心感受来做决定。"},
+  {axis:'TF', dir:1,  en:"I judge ideas by their logical consistency rather than how they make people feel.", cn:"我评判想法的标准是逻辑是否严密，而不是它让人感觉如何。"},
+  {axis:'TF', dir:-1, en:"Maintaining harmony in relationships matters more to me than being 'right'.", cn:"对我来说，维持关系的和谐比“证明自己是对的”更重要。"},
+
+  // JP - 8 questions
+  {axis:'JP', dir:1,  en:"I prefer having a clear plan and schedule rather than improvising.", cn:"我更喜欢有清晰的计划和时间表，而不是临场发挥。"},
+  {axis:'JP', dir:-1, en:"I like to keep my options open and decide things at the last minute.", cn:"我喜欢保持选项开放，到最后一刻才做决定。"},
+  {axis:'JP', dir:1,  en:"I feel satisfied when I finish tasks well ahead of deadlines.", cn:"提前完成任务会让我感到很满足。"},
+  {axis:'JP', dir:-1, en:"I work best under the pressure of a looming deadline.", cn:"我在临近截止日期的压力下工作效率最高。"},
+  {axis:'JP', dir:1,  en:"I like to organize my belongings and schedule in a structured way.", cn:"我喜欢以有条理的方式整理我的物品和日程。"},
+  {axis:'JP', dir:-1, en:"I enjoy spontaneous trips or activities without much planning.", cn:"我喜欢没有太多计划的即兴旅行或活动。"},
+  {axis:'JP', dir:1,  en:"I prefer to finish one task completely before starting another.", cn:"我喜欢先完全做完一件事，再开始另一件事。"},
+  {axis:'JP', dir:-1, en:"I often juggle multiple unfinished projects at once and enjoy the flexibility.", cn:"我经常同时进行多个未完成的项目，并享受这种灵活性。"}
+];
+
+/* 16-type content, fully written for both languages */
+var TYPES = {
+  INTJ:{nick_en:"The Architect",nick_cn:"建筑师",
+    desc_en:"Strategic, independent thinkers who love designing long-term plans and systems. INTJs combine vision with discipline, always looking for the most efficient path to a goal.",
+    desc_cn:"INTJ是富有战略性、独立思考的人，喜欢设计长远的计划和系统。他们将远见与自律结合，总是在寻找通往目标最高效的路径。",
+    str_en:["Strategic and forward-thinking","Highly independent","Confident in complex problem-solving","Driven to improve systems"],
+    str_cn:["富有战略眼光","高度独立","擅长解决复杂问题","致力于改进系统"],
+    weak_en:["Can seem cold or detached","Overly critical of others","Reluctant to share feelings","Dismissive of established rules without reason"],
+    weak_cn:["可能显得冷漠或疏离","对他人过于苛刻","不愿表达情感","容易轻视既定规则"],
+    trait_en:["Analytical","Visionary","Private","Decisive"],
+    trait_cn:["分析性强","有远见","注重隐私","果断"]},
+  INTP:{nick_en:"The Logician",nick_cn:"逻辑学家",
+    desc_en:"Innovative thinkers driven by curiosity and a love of abstract ideas. INTPs enjoy taking apart theories and systems to understand how they truly work.",
+    desc_cn:"INTP是充满好奇心、热爱抽象概念的创新型思考者，喜欢拆解理论和系统，探究其真正的运作原理。",
+    str_en:["Original and creative thinking","Excellent at logical analysis","Open-minded to new ideas","Enjoys intellectual challenges"],
+    str_cn:["思维独特而富有创造力","擅长逻辑分析","对新想法持开放态度","享受智力挑战"],
+    weak_en:["Can procrastinate on practical tasks","Struggles with routine and structure","May appear insensitive","Overthinks decisions"],
+    weak_cn:["容易拖延实际任务","难以适应常规和结构","可能显得不够体贴","容易过度思考决定"],
+    trait_en:["Curious","Theoretical","Independent","Objective"],
+    trait_cn:["好奇","理论化","独立","客观"]},
+  ENTJ:{nick_en:"The Commander",nick_cn:"指挥官",
+    desc_en:"Bold, decisive leaders who naturally take charge to turn ideas into action. ENTJs are energized by setting ambitious goals and organizing people to achieve them.",
+    desc_cn:"ENTJ是大胆果断的领导者，天生擅长将想法转化为行动。他们喜欢设定宏大的目标，并组织团队去实现它们。",
+    str_en:["Confident leadership","Efficient and goal-oriented","Strong strategic planning","Direct communication"],
+    str_cn:["自信的领导力","高效且以目标为导向","强大的战略规划能力","沟通直接"],
+    weak_en:["Can be impatient with others","Overly dominant in discussions","May ignore emotional considerations","Stubborn once decided"],
+    weak_cn:["对他人容易缺乏耐心","在讨论中容易过于强势","可能忽视情感因素","一旦决定便十分固执"],
+    trait_en:["Assertive","Ambitious","Organized","Direct"],
+    trait_cn:["自信坚定","有野心","有条理","直接"]},
+  ENTP:{nick_en:"The Debater",nick_cn:"辩论家",
+    desc_en:"Quick-witted and energetic, ENTPs love exploring new ideas and challenging conventional thinking through debate and creative problem solving.",
+    desc_cn:"ENTP机智敏捷、充满活力，喜欢通过辩论和创造性解决问题来探索新想法并挑战传统思维。",
+    str_en:["Quick and creative thinking","Excellent at debating ideas","Adaptable to change","Charismatic communicator"],
+    str_cn:["思维敏捷且富有创造力","擅长辩论各种观点","适应变化能力强","富有魅力的沟通者"],
+    weak_en:["Can be argumentative for its own sake","Struggles to follow through on plans","Easily bored with routine","May overlook details"],
+    weak_cn:["有时为辩而辩","难以坚持执行计划","容易对常规感到厌烦","可能忽略细节"],
+    trait_en:["Witty","Inventive","Energetic","Argumentative"],
+    trait_cn:["机智","富有创意","充满活力","好辩"]},
+  INFJ:{nick_en:"The Advocate",nick_cn:"提倡者",
+    desc_en:"Insightful and idealistic, INFJs are driven by a deep desire to help others and create meaningful change, often seeing patterns others miss.",
+    desc_cn:"INFJ富有洞察力且充满理想主义，怀着帮助他人、创造有意义改变的强烈渴望，常能察觉他人忽视的细微模式。",
+    str_en:["Deeply empathetic","Strong sense of purpose","Insightful about people","Creative problem solver"],
+    str_cn:["极具同理心","有强烈的使命感","善于洞察他人","富有创造力地解决问题"],
+    weak_en:["Prone to burnout from overextending","Overly private about emotions","Highly sensitive to criticism","Can be perfectionistic"],
+    weak_cn:["容易因过度投入而疲惫","对自己的情感过于保密","对批评非常敏感","容易追求完美"],
+    trait_en:["Idealistic","Empathetic","Reserved","Principled"],
+    trait_cn:["理想主义","富有同理心","内敛","坚守原则"]},
+  INFP:{nick_en:"The Mediator",nick_cn:"调停者",
+    desc_en:"Gentle and imaginative, INFPs are guided by strong personal values and a desire for authenticity, often expressing themselves through creativity.",
+    desc_cn:"INFP温和而富有想象力，受坚定的个人价值观和追求真实自我的渴望所驱动，常通过创造性方式表达自己。",
+    str_en:["Deeply empathetic and caring","Highly creative and imaginative","Loyal to personal values","Open-minded toward others"],
+    str_cn:["富有同理心且关心他人","极具创造力和想象力","忠于个人价值观","对他人持开放态度"],
+    weak_en:["Can be overly idealistic","Avoids conflict at personal cost","Struggles with practical details","Takes criticism personally"],
+    weak_cn:["容易过于理想化","为避免冲突而牺牲自己","难以处理实际细节","容易把批评当成针对自己"],
+    trait_en:["Empathetic","Idealistic","Creative","Introspective"],
+    trait_cn:["富有同理心","理想主义","有创造力","善于自我反思"]},
+  ENFJ:{nick_en:"The Protagonist",nick_cn:"主人公",
+    desc_en:"Charismatic and warm, ENFJs are natural leaders who inspire and motivate others, often putting the needs of the group above their own.",
+    desc_cn:"ENFJ富有魅力且热情，是天生的领导者，善于激励和启发他人，常把团体需求置于自身需求之上。",
+    str_en:["Inspiring and motivating others","Excellent communication skills","Genuinely caring about people","Strong organizational ability"],
+    str_cn:["善于激励他人","沟通能力出色","真诚关心他人","组织能力强"],
+    weak_en:["Can be overly self-sacrificing","Sensitive to disapproval","Struggles to say no","May idealize relationships"],
+    weak_cn:["容易过度自我牺牲","对否定意见敏感","难以拒绝他人","容易理想化人际关系"],
+    trait_en:["Charismatic","Altruistic","Sociable","Supportive"],
+    trait_cn:["富有魅力","无私","善于社交","乐于支持他人"]},
+  ENFP:{nick_en:"The Campaigner",nick_cn:"竞选者",
+    desc_en:"Enthusiastic and free-spirited, ENFPs bring warmth and creativity to everything they do, energized by new people and possibilities.",
+    desc_cn:"ENFP热情且自由奔放，无论做什么都带着热忱与创造力，新认识的人和新的可能性总能让他们充满活力。",
+    str_en:["Enthusiastic and energetic","Highly creative","Warm and people-oriented","Adaptable and curious"],
+    str_cn:["热情且充满活力","极具创造力","热心且以人为本","适应力强且充满好奇"],
+    weak_en:["Easily distracted from goals","Overcommits to too many ideas","Avoids routine and detail work","Can be overly emotional in conflict"],
+    weak_cn:["容易被目标以外的事物分散注意力","对太多想法都想尝试","回避常规和细节工作","在冲突中容易情绪化"],
+    trait_en:["Enthusiastic","Imaginative","Sociable","Spontaneous"],
+    trait_cn:["热情","富有想象力","善于社交","随性"]},
+  ISTJ:{nick_en:"The Logistician",nick_cn:"物流师",
+    desc_en:"Practical and fact-minded, ISTJs are reliable and methodical, valuing tradition, order, and responsibility above all else.",
+    desc_cn:"ISTJ务实且注重事实，行事可靠、有条理，将传统、秩序与责任置于首位。",
+    str_en:["Highly reliable and responsible","Strong attention to detail","Practical problem solving","Respects rules and order"],
+    str_cn:["非常可靠且有责任心","注重细节","务实地解决问题","尊重规则与秩序"],
+    weak_en:["Resistant to change","Can be overly rigid","Struggles to express emotions","May judge others harshly"],
+    weak_cn:["对变化较为抗拒","可能过于死板","难以表达情感","容易对他人过于苛刻"],
+    trait_en:["Dependable","Methodical","Traditional","Disciplined"],
+    trait_cn:["可靠","有条理","传统","自律"]},
+  ISFJ:{nick_en:"The Defender",nick_cn:"守卫者",
+    desc_en:"Warm and dutiful, ISFJs quietly take care of the people and traditions around them, often putting others' needs ahead of their own.",
+    desc_cn:"ISFJ温暖且尽职尽责，默默地照顾身边的人和传统，常把他人的需求放在自己之前。",
+    str_en:["Caring and supportive","Highly responsible","Excellent at practical organization","Loyal to people and traditions"],
+    str_cn:["关心且乐于支持他人","责任心强","善于实际组织安排","忠于人际关系与传统"],
+    weak_en:["Reluctant to assert own needs","Avoids confrontation","Can overcommit and burn out","Resistant to sudden change"],
+    weak_cn:["不愿表达自身需求","回避对抗","容易过度付出而疲惫","对突然的变化较为抗拒"],
+    trait_en:["Devoted","Practical","Modest","Patient"],
+    trait_cn:["忠诚","务实","谦逊","有耐心"]},
+  ESTJ:{nick_en:"The Executive",nick_cn:"总经理",
+    desc_en:"Organized and assertive, ESTJs excel at managing people and processes, valuing efficiency, structure, and clear expectations.",
+    desc_cn:"ESTJ有条理且自信坚定，擅长管理人员与流程，重视效率、结构和明确的期望。",
+    str_en:["Strong organizational skills","Decisive leadership","Clear communicator","Reliable follow-through"],
+    str_cn:["组织能力强","果断的领导力","表达清晰","执行力可靠"],
+    weak_en:["Can be inflexible","Impatient with inefficiency","May overlook emotional nuance","Overly focused on rules"],
+    weak_cn:["可能不够灵活","对低效率缺乏耐心","可能忽略情感的细微之处","过于注重规则"],
+    trait_en:["Organized","Assertive","Practical","Direct"],
+    trait_cn:["有条理","坚定自信","务实","直接"]},
+  ESFJ:{nick_en:"The Consul",nick_cn:"执政官",
+    desc_en:"Sociable and warm-hearted, ESFJs thrive on creating harmony and supporting their community, often acting as the glue that holds groups together.",
+    desc_cn:"ESFJ善于社交且热心，乐于营造和谐氛围、支持身边的人，常常是凝聚团体的重要力量。",
+    str_en:["Warm and supportive","Strong sense of community","Highly organized","Reliable and dutiful"],
+    str_cn:["热心且乐于支持他人","有强烈的集体意识","组织能力强","可靠且尽职"],
+    weak_en:["Overly concerned with others' approval","Avoids necessary conflict","Can be inflexible about traditions","Sensitive to criticism"],
+    weak_cn:["过于在意他人的认可","回避必要的冲突","对传统有时过于固执","对批评较为敏感"],
+    trait_en:["Sociable","Caring","Loyal","Cooperative"],
+    trait_cn:["善于社交","关心他人","忠诚","乐于合作"]},
+  ISTP:{nick_en:"The Virtuoso",nick_cn:"鉴赏家",
+    desc_en:"Practical and hands-on, ISTPs enjoy understanding how things work and solving problems through direct experimentation.",
+    desc_cn:"ISTP务实且擅长动手，喜欢理解事物的运作原理，并通过直接实践来解决问题。",
+    str_en:["Excellent practical problem solving","Calm under pressure","Independent and resourceful","Adaptable to new situations"],
+    str_cn:["实际问题解决能力强","在压力下保持冷静","独立且足智多谋","能灵活适应新情况"],
+    weak_en:["Can seem emotionally detached","Dislikes long-term commitments","Impatient with theory over practice","May take unnecessary risks"],
+    weak_cn:["可能显得情感疏离","不喜欢长期承诺","对理论缺乏耐心，偏好实践","可能冒不必要的风险"],
+    trait_en:["Practical","Independent","Calm","Adaptable"],
+    trait_cn:["务实","独立","冷静","适应力强"]},
+  ISFP:{nick_en:"The Adventurer",nick_cn:"探险家",
+    desc_en:"Gentle and artistic, ISFPs live in the moment and express themselves through aesthetics, valuing freedom and authenticity.",
+    desc_cn:"ISFP温和且富有艺术气息，活在当下，通过美感表达自我，重视自由与真实。",
+    str_en:["Highly creative and artistic","Open-minded and adaptable","Genuinely caring","Lives authentically"],
+    str_cn:["富有创造力与艺术感","开放且适应力强","真诚关心他人","活得真实"],
+    weak_en:["Avoids conflict and confrontation","Struggles with long-term planning","Easily stressed by criticism","Can be unpredictable"],
+    weak_cn:["回避冲突与对抗","难以进行长期规划","容易因批评而感到压力","行为有时难以预测"],
+    trait_en:["Artistic","Gentle","Spontaneous","Independent"],
+    trait_cn:["富有艺术气息","温和","随性","独立"]},
+  ESTP:{nick_en:"The Entrepreneur",nick_cn:"企业家",
+    desc_en:"Energetic and bold, ESTPs love taking action and living in the present, thriving in fast-paced and dynamic situations.",
+    desc_cn:"ESTP充满活力且大胆，喜欢付诸行动、活在当下，在快节奏和充满变化的环境中表现出色。",
+    str_en:["Quick decision-making","Bold and confident","Highly adaptable","Practical problem solver"],
+    str_cn:["决策迅速","大胆自信","适应力极强","务实地解决问题"],
+    weak_en:["Acts impulsively","Can be impatient with planning","May overlook long-term consequences","Easily bored by routine"],
+    weak_cn:["行事容易冲动","对计划缺乏耐心","可能忽视长期后果","容易对常规感到厌倦"],
+    trait_en:["Bold","Energetic","Practical","Spontaneous"],
+    trait_cn:["大胆","充满活力","务实","随性"]},
+  ESFP:{nick_en:"The Entertainer",nick_cn:"表演者",
+    desc_en:"Vivacious and fun-loving, ESFPs bring spontaneity and warmth wherever they go, finding joy in spending time with others.",
+    desc_cn:"ESFP活泼且热爱生活，无论走到哪里都带来即兴与温暖，乐于与他人共度时光。",
+    str_en:["Warm and enthusiastic","Highly sociable","Adaptable and spontaneous","Enjoys helping others have fun"],
+    str_cn:["热心且充满热情","非常善于社交","灵活且随性","乐于让他人感到快乐"],
+    weak_en:["Avoids difficult emotions","Easily distracted","Struggles with long-term focus","Sensitive to criticism"],
+    weak_cn:["回避困难的情绪","容易分心","难以保持长期专注","对批评较为敏感"],
+    trait_en:["Sociable","Spontaneous","Warm","Fun-loving"],
+    trait_cn:["善于社交","随性","热情","热爱生活"]}
+};
+
+/* ===================== STATE ===================== */
+var lang = 'en';
+var current = 0;
+var answers = new Array(QUESTIONS.length).fill(null);
+var screen = 'intro'; // intro | question | result
+
+/* ===================== RENDER ===================== */
+function setLang(l){
+  lang = l;
+  render();
+}
+
+function render(){
+  document.getElementById('lang-en').className = 'lang-btn' + (lang==='en'?' active':'');
+  document.getElementById('lang-cn').className = 'lang-btn' + (lang==='cn'?' active':'');
+  if(screen === 'intro') renderIntro();
+  else if(screen === 'question') renderQuestion();
+  else renderResult();
+}
+
+function renderIntro(){
+  var t = T[lang];
+  var html = ''
+    + '<h1>' + t.title + '</h1>'
+    + '<p>' + t.introDesc + '</p>'
+    + '<ul class="intro-points">'
+    + '<li>' + t.point1 + '</li>'
+    + '<li>' + t.point2 + '</li>'
+    + '<li>' + t.point3 + '</li>'
+    + '</ul>'
+    + '<button class="btn" onclick="startTest()">' + t.start + '</button>';
+  document.getElementById('card').innerHTML = html;
+}
+
+function startTest(){
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  screen = 'question';
+  render();
+}
+
+function renderQuestion(){
+  var t = T[lang];
+  var q = QUESTIONS[current];
+  var pct = Math.round(((current) / QUESTIONS.length) * 100);
+  var html = ''
+    + '<div class="progress-wrap">'
+    + '<div class="progress-text">' + t.questionLabel + ' ' + (current+1) + ' ' + t.of + ' ' + QUESTIONS.length + '</div>'
+    + '<div class="progress-bar-bg"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>'
+    + '</div>'
+    + '<div class="question-text">' + q[lang] + '</div>'
+    + '<div class="likert" id="likert-options">';
+
+  for(var i=1;i<=5;i++){
+    var selected = answers[current] === i ? ' selected' : '';
+    html += '<div class="likert-row likert-option' + selected + '" onclick="selectAnswer(' + i + ')">'
+      + '<span class="likert-num">' + i + '</span>'
+      + '<span>' + t.scale[i-1] + '</span>'
+      + '</div>';
+  }
+  html += '</div>';
+
+  html += '<div class="btn-row">';
+  if(current > 0){
+    html += '<button class="btn secondary" onclick="prevQuestion()">' + t.prev + '</button>';
+  } else {
+    html += '<div></div>';
+  }
+  var isLast = current === QUESTIONS.length - 1;
+  var disabled = answers[current] === null ? 'disabled' : '';
+  html += '<button class="btn" id="next-btn" ' + disabled + ' onclick="' + (isLast ? 'finishTest()' : 'nextQuestion()') + '">'
+    + (isLast ? t.finish : t.next) + '</button>';
+  html += '</div>';
+
+  document.getElementById('card').innerHTML = html;
+}
+
+function selectAnswer(val){
+  answers[current] = val;
+  renderQuestion();
+}
+
+function nextQuestion(){
+  if(answers[current] === null) return;
+  current++;
+  render();
+}
+
+function prevQuestion(){
+  if(current > 0){
+    current--;
+    render();
+  }
+}
+
+function finishTest(){
+  if(answers[current] === null) return;
+  screen = 'result';
+  render();
+}
+
+/* ===================== SCORING ===================== */
+function computeResult(){
+  var sums = {EI:0, SN:0, TF:0, JP:0};
+  for(var i=0;i<QUESTIONS.length;i++){
+    var q = QUESTIONS[i];
+    var val = answers[i]; // 1..5
+    var centered = (val - 3); // -2..2
+    sums[q.axis] += centered * q.dir;
+  }
+
+  /* Tie-breaking rule (explicit per spec):
+     - E/I tie  -> defaults to I
+     - S/N tie  -> defaults to N
+     - T/F tie  -> defaults to F
+     - J/P tie  -> defaults to P
+     A "tie" means the summed score for that axis is exactly 0,
+     meaning the two opposing letters received equal weighted agreement. */
+  var letters = {};
+  letters.EI = sums.EI > 0 ? 'E' : (sums.EI < 0 ? 'I' : 'I');
+  letters.SN = sums.SN > 0 ? 'S' : (sums.SN < 0 ? 'N' : 'N');
+  letters.TF = sums.TF > 0 ? 'T' : (sums.TF < 0 ? 'F' : 'F');
+  letters.JP = sums.JP > 0 ? 'J' : (sums.JP < 0 ? 'P' : 'P');
+
+  var code = letters.EI + letters.SN + letters.TF + letters.JP;
+
+  /* Each axis has 8 questions, each contributing -2..+2 => max magnitude 16.
+     Convert to a 0-100% scale for the first-letter side of each axis. */
+  function pct(sum){
+    var p = ((sum + 16) / 32) * 100;
+    return Math.max(0, Math.min(100, Math.round(p)));
+  }
+
+  return {
+    code: code,
+    pct: {
+      EI: pct(sums.EI),
+      SN: pct(sums.SN),
+      TF: pct(sums.TF),
+      JP: pct(sums.JP)
+    }
+  };
+}
+
+function renderResult(){
+  var t = T[lang];
+  var result = computeResult();
+  var type = TYPES[result.code];
+
+  var eiLeftPct = result.pct.EI;
+  var snLeftPct = result.pct.SN;
+  var tfLeftPct = result.pct.TF;
+  var jpLeftPct = result.pct.JP;
+
+  function axisBar(leftLabel, rightLabel, leftPct){
+    var rightPct = 100 - leftPct;
+    return '<div class="axis-row">'
+      + '<div class="axis-labels"><span>' + leftLabel + ' ' + leftPct + '%</span><span>' + rightLabel + ' ' + rightPct + '%</span></div>'
+      + '<div class="axis-bar-bg">'
+      + '<div class="axis-bar-left" style="width:' + leftPct + '%"></div>'
+      + '<div class="axis-bar-right" style="width:' + rightPct + '%"></div>'
+      + '</div></div>';
+  }
+
+  var html = ''
+    + '<div class="result-type">' + result.code + '</div>'
+    + '<div class="result-nick">' + (lang==='en' ? type.nick_en : type.nick_cn)
+      + (lang==='en' ? ' / ' + type.nick_cn : ' / ' + type.nick_en) + '</div>'
+    + '<p>' + (lang==='en' ? type.desc_en : type.desc_cn) + '</p>'
+
+    + '<div class="section-title">' + t.strengths + '</div>'
+    + '<ul class="tlist">' + (lang==='en' ? type.str_en : type.str_cn).map(function(s){return '<li>'+s+'</li>';}).join('') + '</ul>'
+
+    + '<div class="section-title">' + t.weaknesses + '</div>'
+    + '<ul class="tlist">' + (lang==='en' ? type.weak_en : type.weak_cn).map(function(s){return '<li>'+s+'</li>';}).join('') + '</ul>'
+
+    + '<div class="section-title">' + t.traits + '</div>'
+    + '<ul class="tlist">' + (lang==='en' ? type.trait_en : type.trait_cn).map(function(s){return '<li>'+s+'</li>';}).join('') + '</ul>'
+
+    + '<div class="section-title">' + t.axisBreakdown + '</div>'
+    + axisBar(t.extraversion, t.introversion, eiLeftPct)
+    + axisBar(t.sensing, t.intuition, snLeftPct)
+    + axisBar(t.thinking, t.feeling, tfLeftPct)
+    + axisBar(t.judging, t.perceiving, jpLeftPct)
+
+    + '<div class="btn-row"><div></div><button class="btn" onclick="restartTest()">' + t.restart + '</button></div>';
+
+  document.getElementById('card').innerHTML = html;
+}
+
+function restartTest(){
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  screen = 'intro';
+  render();
+}
+
+/* ===================== INIT ===================== */
+render();
+</script>
+</body>
+</html>
